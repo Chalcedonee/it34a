@@ -1,30 +1,23 @@
 <?php
+require_once '../config/config.php';
 
-require_once __DIR__ . '/../config/config.php';
+requireCsrfToken();
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-$user_id = $_SESSION['user_id'] ?? null;
-$username = $_SESSION['username'] ?? 'unknown';
-
-if (isset($pdo) && function_exists('logActivity')) {
+if(isset($_SESSION['user_id'])){
     logActivity(
         $pdo,
-        $user_id,
-        $username,
-        'logout',
-        'success'
+        $_SESSION['user_id'],
+        $_SESSION['user_email'],
+        'logout','
+        success'
     );
 }
+endUserSession($pdo);
 
 $_SESSION = [];
 
-if (session_status() === PHP_SESSION_ACTIVE) {
-    session_destroy();
-}
+session_destroy();
 
-// Adjust the path to your index.php file as needed
-header('Location: ../index.php');
-exit;
+header('Location:' . BASE_URL . '/index.php');
+exit
+?>

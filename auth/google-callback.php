@@ -1,4 +1,6 @@
 <?php
+
+// Google OAuth Callback Handler
 require_once(__DIR__ . '/../config/config.php');
 
 // 1. Verify the state to prevent CSRF

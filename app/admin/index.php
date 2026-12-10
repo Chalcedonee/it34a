@@ -82,7 +82,7 @@ if ($action == 'export') {
 
   <h1>Welcome Admin</h1>
 
-  <a href="../auth/signout.php">Sign Out</a>
+  <a href="../../auth/signout.php">Sign Out</a>
 
   <h4>Activity Logs</h4>
 
